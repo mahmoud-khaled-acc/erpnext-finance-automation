@@ -10,13 +10,13 @@ A full fiscal year was loaded into ERPNext through its REST API with Python, rec
 |---|---|---|
 | Load sales cycle | `load_sales.py` | Advances, progress certificates (retention, VAT, advance recovery) and receipts. Re-runnable, ends with a ledger reconciliation |
 | Load purchases | `load_purchases.py` | Supplier and subcontractor invoices by project and cost category |
-| Clean raw G&A file | `load_ga_v2.py`, `GA_Cleaned.xlsx` | Messy expense export cleaned (34 conflicting account names, 3 text dates, duplicates) with a log of every change, then loaded |
+| Clean raw G&A file | `load_ga.py`, `GA_Cleaned.xlsx` | Messy expense export cleaned (34 conflicting account names, 3 text dates, duplicates) with a log of every change, then loaded |
 | Project profitability | `project_profitability.py` | Margin per project and service, straight from the general ledger |
 | Aging and cash flow | `aging_cashflow.py` | AR/AP aging, monthly cash flow from the bank account, DSO, reconciled to accounts 1201 and 2101 |
 | Budget vs actual | `budget_vs_actual.py` | Revenue, cost, G&A by project and cost category |
 | FY2026 forecast | `forecast_2026.py` | 3 scenarios from remaining contract backlog plus editable new-business assumptions |
 | Inventory sample | `add_items.py`, `stock_receipt.py`, `stock_issue.py` | Items, receipt and issue to a project, in a separate test company |
-| Power BI | `MEP_Dashboard.pbix` | Receivables and cash flow page, project profitability page |
+| Power BI | `dashboard/MEP_Dashboard.pbix` | Receivables and cash flow page, project profitability page |
 | n8n | `n8n/` | Weekly email of overdue receivables pulled from the ERPNext API |
 
 ## Key results (FY2025, SAR)
@@ -32,7 +32,7 @@ A full fiscal year was loaded into ERPNext through its REST API with Python, rec
 1. ERPNext running locally (Docker, `http://localhost:8080`) with the company, chart of accounts and projects created.
 2. API key and secret in a local `keys.txt` (one line: `key secret`). **Never commit this file.**
 3. `pip install openpyxl requests`
-4. Put the scripts and `MEP_Simulated_Data_FY2025.xlsx` in one folder, then for example:
+4. From the `scripts/` folder (scripts and data stay together), for example:
 
 ```
 python load_sales.py            # check only, nothing written

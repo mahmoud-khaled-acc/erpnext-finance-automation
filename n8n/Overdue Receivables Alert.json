@@ -46,7 +46,7 @@
       "name": "HTTP Request",
       "credentials": {
         "httpHeaderAuth": {
-          "id": "DwthAoHrofTPSmAp",
+          "id": "REPLACE_ME",
           "name": "Header Auth account"
         }
       }
@@ -66,8 +66,8 @@
     },
     {
       "parameters": {
-        "fromEmail": "mahmoudkhaled077@gmail.com",
-        "toEmail": "mahmoudkhaled077@gmail.com",
+        "fromEmail": "your-email@example.com",
+        "toEmail": "your-email@example.com",
         "subject": "={{ $json.subject }}",
         "html": "={{ $json.html }}",
         "options": {}
@@ -80,10 +80,10 @@
       ],
       "id": "59dfedba-e015-43a5-a894-c5ac05489b65",
       "name": "Send an Email",
-      "webhookId": "69dfe89b-ff36-4727-b8b1-3df863de75f3",
+      "webhookId": "00000000-0000-0000-0000-000000000000",
       "credentials": {
         "smtp": {
-          "id": "DtVPlA9m1FCxjUwo",
+          "id": "REPLACE_ME",
           "name": "SMTP account"
         }
       }
