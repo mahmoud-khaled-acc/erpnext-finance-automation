@@ -1,0 +1,172 @@
+{
+  "name": "Overdue Receivables Alert",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "7f869ddb-9da7-4555-9eb7-b554c6cce0f7",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "http://host.docker.internal:8080/api/resource/Sales%20Invoice",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "filters",
+              "value": "[[\"company\",\"=\",\"Gulf Shield MEP Contracting\"],[\"docstatus\",\"=\",1],[\"outstanding_amount\",\">\",0],[\"due_date\",\"<\",\"2025-12-31\"]]"
+            },
+            {
+              "name": "fields",
+              "value": "[\"po_no\",\"customer\",\"due_date\",\"outstanding_amount\"]"
+            },
+            {
+              "name": "limit_page_length",
+              "value": "0"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "158c35b1-64b1-40b1-b99d-8725ff438a4a",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "DwthAoHrofTPSmAp",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.first().json.data;\nconst asOf = new Date(\"2025-12-31\");\nconst fmt = n => n.toLocaleString(\"en-US\", {minimumFractionDigits: 2, maximumFractionDigits: 2});\n\nconst items = rows.map(r => ({\n  doc: r.po_no,\n  customer: r.customer,\n  days: Math.round((asOf - new Date(r.due_date)) / 86400000),\n  amount: r.outstanding_amount,\n})).sort((a, b) => b.days - a.days);\n\nconst total = items.reduce((s, i) => s + i.amount, 0);\n\nconst body = items.map(i =>\n  `<tr><td>${i.doc}</td><td>${i.customer}</td><td align=\"right\">${i.days}</td><td align=\"right\">${fmt(i.amount)}</td></tr>`\n).join(\"\");\n\nconst html = `<h3>Overdue receivables as of 31-12-2025</h3>\n<p>${items.length} invoices, total <b>${fmt(total)} SAR</b></p>\n<table border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse\">\n<tr><th>Invoice</th><th>Customer</th><th>Days overdue</th><th>Outstanding (SAR)</th></tr>\n${body}\n</table>`;\n\nreturn [{ json: { subject: `Overdue receivables: ${fmt(total)} SAR (${items.length} invoices)`, html } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "1bf3f8ad-dbf4-40b1-bcdc-c59bd2c19c8a",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "fromEmail": "mahmoudkhaled077@gmail.com",
+        "toEmail": "mahmoudkhaled077@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "html": "={{ $json.html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        896,
+        0
+      ],
+      "id": "59dfedba-e015-43a5-a894-c5ac05489b65",
+      "name": "Send an Email",
+      "webhookId": "69dfe89b-ff36-4727-b8b1-3df863de75f3",
+      "credentials": {
+        "smtp": {
+          "id": "DtVPlA9m1FCxjUwo",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        224,
+        -144
+      ],
+      "id": "a963d38d-6afd-4565-95ac-8f33fc3a6f72",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "248fd6e8-9d6a-40ed-a5d6-70e022fe9c4c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b0f1eed8efa024389fa44edf59a5277d905374df3d8bf43e67f1d1855522deeb"
+  },
+  "nodeGroups": [],
+  "id": "rc6Si64i32rYRRPY",
+  "tags": []
+}

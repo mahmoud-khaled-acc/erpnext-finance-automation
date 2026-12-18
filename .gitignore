@@ -1,0 +1,11 @@
+# Secrets: never commit
+keys.txt
+*.env
+
+# ERPNext backups (contain database dump and site config)
+backup/
+
+# Python / Office temp files
+__pycache__/
+*.pyc
+~$*.xlsx
