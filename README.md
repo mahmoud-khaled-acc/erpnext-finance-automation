@@ -4,9 +4,11 @@ End-to-end finance automation practice project on **ERPNext**, using a fully **s
 
 A full fiscal year was loaded into ERPNext through its REST API with Python, reconciled to the ledger, then used for reporting, dashboards, budgeting and automation.
 
-![Receivables and cash flow](docs/images/dashboard_ar_cash.png)
+![Receivables and cash flow](docs/images/dashboard_ar_cash.webp)
 
-![Project profitability](docs/images/dashboard_profitability.png)
+![Project profitability](docs/images/dashboard_profitability.webp)
+
+![Budget vs actual and forecast](docs/images/dashboard_budget_forecast.webp)
 
 ## What it does
 
