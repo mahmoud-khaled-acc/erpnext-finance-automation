@@ -5,14 +5,17 @@ python load_sales.py --limit 3   -> load the first 3 invoices of the workbook
 python load_sales.py --go        -> load everything (safe to re-run)
 """
 import json
+import os
 import sys
 from pathlib import Path
 
 import openpyxl
 import requests
 
-URL = "http://localhost:8080"
-COMPANY = "Gulf Shield MEP Contracting"
+# Connection settings (override with environment variables if needed)
+URL = os.environ.get("ERPNEXT_URL", "http://localhost:8080")
+COMPANY = os.environ.get("ERPNEXT_COMPANY", "Gulf Shield MEP Contracting")
+
 HERE = Path(__file__).parent
 DATA = HERE / "MEP_Simulated_Data_FY2025.xlsx"
 SERVICES = {  # ServiceType: (item code, revenue account number)

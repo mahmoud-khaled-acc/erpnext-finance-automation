@@ -201,7 +201,7 @@ def main():
           f"{'OK' if abs(ap_total + ledger['2101']) < 1 else 'CHECK'}")
     closing = opening + sum(v for m in months.values() for v in m.values())
     print(f"Opening cash {opening:,.2f} | closing cash {closing:,.2f}")
-    overdue = sum(r[5] for r in ar if bucket(r[4]) != "Not due")
+    overdue = sum(r[5] for r in ar if bucket(r[4]) != BUCKETS[0])
     print(f"Overdue receivables {overdue:,.2f} ({overdue / ar_total:.0%}) | "
           f"DSO {ar_total / revenue * 365:.0f} days")
 
